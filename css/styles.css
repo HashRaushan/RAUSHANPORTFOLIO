@@ -1651,3 +1651,71 @@ h2 {
   .portrait-badge { position: static; transform: none; margin-top: 14px; box-shadow: none; background: transparent; border-color: transparent; padding-inline: 0; }
   .hero-portrait { margin-left: 0; }
 }
+
+
+/* ---------- Refined motion polish ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Give content cards a quiet, consistent lift on pointer devices. */
+  .timeline-card,
+  .project-card,
+  .research-card,
+  .skill-card,
+  .cert-card,
+  .facts-panel {
+    transition: transform 240ms cubic-bezier(.2,.7,.25,1),
+                box-shadow 240ms ease,
+                border-color 240ms ease;
+  }
+
+  .timeline-card:hover,
+  .project-card:hover,
+  .research-card:hover,
+  .skill-card:hover,
+  .cert-card:hover,
+  .facts-panel:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--line-strong);
+  }
+
+  .portrait-frame img {
+    transition: transform 650ms cubic-bezier(.2,.7,.25,1);
+  }
+  .hero-portrait:hover .portrait-frame img {
+    transform: scale(1.025);
+  }
+
+  .gallery-item img {
+    transition: transform 420ms cubic-bezier(.2,.7,.25,1),
+                filter 420ms ease;
+  }
+  .gallery-item:hover img {
+    transform: scale(1.035);
+  }
+
+  .btn .icon {
+    transition: transform 220ms ease;
+  }
+  .btn:hover .icon {
+    transform: translateY(-2px);
+  }
+
+  .brand-mark {
+    transition: transform 260ms cubic-bezier(.2,.7,.25,1),
+                box-shadow 260ms ease;
+  }
+  .brand:hover .brand-mark {
+    transform: rotate(-5deg) scale(1.06);
+    box-shadow: 0 5px 16px rgba(14,117,102,.18);
+  }
+}
+
+/* Keep motion calm and fully optional for accessibility. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
