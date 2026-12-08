@@ -534,4 +534,20 @@
   window.addEventListener('scroll', updateReadingProgress, { passive: true });
   window.addEventListener('resize', updateReadingProgress);
 
+
+  /* Premium pointer interactions: subtle card perspective and hero glow. */
+  var finePointer = window.matchMedia('(pointer: fine)').matches;
+  if (finePointer && !REDUCED) {
+    var tiltCards = document.querySelectorAll('.project-card, .research-card, .skill-card, .cert-card');
+    tiltCards.forEach(function (card) {
+      card.addEventListener('pointermove', function (event) {
+        var rect = card.getBoundingClientRect();
+        var x = (event.clientX - rect.left) / rect.width;
+        var y = (event.clientY - rect.top) / rect.height;
+        card.style.transform = 'perspective(900px) rotateX(' + ((0.5-y)*3.2) + 'deg) rotateY(' + ((x-0.5)*3.2) + 'deg) translateY(-5px)';
+      });
+      card.addEventListener('pointerleave', function () { card.style.transform = ''; });
+    });
+  }
+
 })();
