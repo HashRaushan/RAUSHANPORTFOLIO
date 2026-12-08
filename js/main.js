@@ -512,4 +512,26 @@
       uiTick = false;
     });
   }, { passive: true });
+
+
+  /* ----------------------------------------------------------
+     15. Reading progress indicator
+  ---------------------------------------------------------- */
+  var progressTrack = document.createElement('div');
+  progressTrack.className = 'scroll-progress';
+  progressTrack.setAttribute('aria-hidden', 'true');
+  var progressFill = document.createElement('span');
+  progressTrack.appendChild(progressFill);
+  document.body.appendChild(progressTrack);
+
+  function updateReadingProgress() {
+    var doc = document.documentElement;
+    var maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+    var ratio = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+    progressFill.style.transform = 'scaleX(' + ratio + ')';
+  }
+  updateReadingProgress();
+  window.addEventListener('scroll', updateReadingProgress, { passive: true });
+  window.addEventListener('resize', updateReadingProgress);
+
 })();

@@ -1719,3 +1719,124 @@ h2 {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ---------- Enhanced visual motion layer ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* A small animated signature line gives the hero a stronger finish. */
+  .hero h1::after {
+    content: "";
+    display: block;
+    width: 78px;
+    height: 3px;
+    margin-top: 17px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent), var(--amber), transparent);
+    transform-origin: left;
+    animation: signatureLine 900ms 650ms cubic-bezier(.2,.7,.25,1) both;
+  }
+  @keyframes signatureLine {
+    from { transform: scaleX(.15); opacity: .25; }
+    to { transform: scaleX(1); opacity: 1; }
+  }
+
+  /* Rotating outline and gentle portrait float add depth without distraction. */
+  .hero-portrait::before {
+    content: "";
+    position: absolute;
+    inset: -13px;
+    z-index: -1;
+    border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+    border-radius: 34px;
+    transform: rotate(3deg);
+    animation: portraitOrbit 18s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes portraitOrbit {
+    0%, 100% { transform: rotate(3deg) scale(1); }
+    50% { transform: rotate(-2deg) scale(1.012); }
+  }
+  .hero-portrait {
+    animation: portraitFloat 7s ease-in-out infinite;
+  }
+  @keyframes portraitFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -8px; }
+  }
+  .portrait-badge {
+    animation: badgeFloat 5s ease-in-out infinite;
+  }
+  @keyframes badgeFloat {
+    0%, 100% { margin-bottom: 0; }
+    50% { margin-bottom: 5px; }
+  }
+
+  /* Reveal with a soft focus transition rather than a hard fade. */
+  .js [data-reveal] {
+    transform: translateY(28px) scale(.985);
+    filter: blur(5px);
+    transition: opacity 720ms cubic-bezier(.2,.7,.25,1),
+                transform 720ms cubic-bezier(.2,.7,.25,1),
+                filter 720ms ease;
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js [data-reveal].is-visible {
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+
+  .project-card,
+  .research-card,
+  .skill-card,
+  .timeline-card,
+  .cert-card {
+    transition: transform 320ms cubic-bezier(.2,.7,.25,1),
+                box-shadow 320ms ease,
+                border-color 320ms ease;
+  }
+  .project-card:hover,
+  .research-card:hover,
+  .skill-card:hover,
+  .timeline-card:hover,
+  .cert-card:hover {
+    transform: translateY(-7px) scale(1.008);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent);
+  }
+
+  .project-card img,
+  .research-card img {
+    transition: transform 650ms cubic-bezier(.2,.7,.25,1);
+  }
+  .project-card:hover img,
+  .research-card:hover img {
+    transform: scale(1.045);
+  }
+
+  .nav-links a::after {
+    transition: transform 280ms cubic-bezier(.2,.7,.25,1);
+  }
+}
+
+/* Reading progress indicator, inserted by the page script. */
+.scroll-progress {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 100;
+  width: 100%;
+  height: 3px;
+  pointer-events: none;
+  background: transparent;
+}
+.scroll-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--accent), var(--amber));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress span { transition: none; }
+}
